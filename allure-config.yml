@@ -1,0 +1,34 @@
+# Allure Test Report Configuration
+
+allure:
+  resultsDirectory: target/allure-results
+  reportDirectory: target/site/allure-maven-plugin
+
+# Test categories for better report organization
+categories:
+  - name: Unit Tests
+    matchedStatuses:
+      - passed
+      - failed
+      - broken
+    messageRegex: ".*UnitTest.*"
+  
+  - name: Integration Tests
+    matchedStatuses:
+      - passed
+      - failed
+      - broken
+    messageRegex: ".*IntegrationTest.*"
+  
+  - name: Smoke Tests
+    matchedStatuses:
+      - passed
+      - failed
+      - broken
+    messageRegex: ".*SmokeTest.*"
+
+# Environment information displayed in report
+environment:
+  JAVA_VERSION: 17
+  BUILD_TOOL: Maven
+  TEST_FRAMEWORK: JUnit 5
